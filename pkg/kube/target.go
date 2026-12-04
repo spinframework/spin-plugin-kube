@@ -97,8 +97,8 @@ func shimReleaseVersion(shim *unstructured.Unstructured) (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("invalid shim release version %q: %w", match[1], err)
 		}
-		if parsed.LessThan(version.MustParseSemantic("0.28.0")) {
-			return "", fmt.Errorf("shim release %s predates published target definitions (starting at 0.28.0)", match[1])
+		if parsed.LessThan(version.MustParseSemantic("0.27.2")) {
+			return "", fmt.Errorf("shim release %s predates published target definitions (starting at 0.27.2)", match[1])
 		}
 		if result != "" && result != match[1] {
 			return "", fmt.Errorf("platform fetch sources use different shim versions")

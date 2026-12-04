@@ -109,7 +109,12 @@ then run `spin build` to check the application. This command only recognizes
 official containerd-shim-spin release URLs, and needs permission to read the
 namespaced SpinAppExecutor and list cluster-scoped Shims. It reads the desired
 Shim configuration; it does not verify node installation, target availability,
-or an already-published image. No manifest is modified.
+or an already-published image. Without `--write`, no manifest is modified.
+
+To add the recommendation to `spin.toml` in the current application directory,
+use `spin kube target --write`. Existing targets are preserved, and an existing
+matching target is not added again. Run `spin build` afterward to check
+compatibility.
 
 ### Autoscaler support
 
