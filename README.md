@@ -94,6 +94,28 @@ Delete the app:
 kubectl delete spinapp hello-rust
 ```
 
+### Recommending a Spin target
+
+For executors using containerd-shim-spin installed by Runtime Class Manager,
+`spin kube target` recommends an `application.targets` entry based on the
+selected executor and Shim:
+
+```sh
+spin kube target
+```
+
+Add the recommendation to `spin.toml` (or to the existing `targets` array),
+then run `spin build` to check the application. This command only recognizes
+official containerd-shim-spin release URLs, and needs permission to read the
+namespaced SpinAppExecutor and list cluster-scoped Shims. It reads the desired
+Shim configuration; it does not verify node installation, target availability,
+or an already-published image. Without `--write`, no manifest is modified.
+
+To add the recommendation to `spin.toml` in the current application directory,
+use `spin kube target --write`. Existing targets are preserved, and an existing
+matching target is not added again. Run `spin build` afterward to check
+compatibility.
+
 ### Autoscaler support
 
 Autoscaler support can be enabled by setting `--autoscaler` and by setting a CPU limit and a memory limit.
